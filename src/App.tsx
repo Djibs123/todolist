@@ -2,6 +2,7 @@ import './App.css';
 import { tasksCollection } from "./data";
 import { useState } from "react";
 import type { Task, TaskStatus } from './Task';
+import { TasksMaster } from './TasksMaster';
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>(tasksCollection);
@@ -26,16 +27,6 @@ function App() {
     }
   }
 
-  function emojiStatus(task: Task){
-    if(task.status === "todo"){
-      return "⏳"
-    } else if (task.status === "doing"){
-      return "⌚"
-    } else {
-      return "✅"
-    }
-  }
-
   function OnClickValide(task: Task){
     const updatedTasks = tasks.map(t => {
       if (t.id === task.id) {
@@ -49,29 +40,7 @@ function App() {
   
   return (
     <>
-      <h1>ToDo List</h1>
-      <p>Nombre de tâches : {tasks.length}</p>
-      <ul>
-        {tasks.map(task => (
-          <li key={task.id}>
-            {emojiStatus(task)} {task.content}
-            <>
-              <br />
-              <small>Initiée le {task.createdAt.toLocaleString()}</small>
-            </>
-            {task.status !== "done" ? (
-              <>
-                <br />
-                <button onClick={() => OnClickValide(task)}>Valider</button>
-              </>
-            ) : 
-            <>
-              <br />
-              <small>Terminée le {task.completedAt?.toLocaleString()}</small>
-            </>}
-          </li>
-        ))}
-      </ul>
+      <TasksMaster tasks={tasks} onValidate={OnClickValide} />
       <button onClick={handleCLick}>Nouvelle Tâche</button>
     </>
   )
